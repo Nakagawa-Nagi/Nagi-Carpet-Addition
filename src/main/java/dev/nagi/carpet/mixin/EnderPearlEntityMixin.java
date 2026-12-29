@@ -19,7 +19,7 @@ abstract class EnderPearlEntityMixin {
     @Inject(method = "tick", at = @At("HEAD"), require = 1)
     private void nagi$beforePearlTick(CallbackInfo ci) {
         ThrownEnderpearl pearl = (ThrownEnderpearl) (Object) this;
-        this.nagi$drop = NagiSettings.NDropUnlimitedSpeed > 0 && pearl.level instanceof ServerLevel
+        this.nagi$drop = NagiSettings.nEnderPearlDropUnlimitedSpeed > 0 && pearl.level instanceof ServerLevel
                 ? PearlDrop.begin((ServerLevel) pearl.level, pearl, this.nagi$drop)
                 : null;
     }
@@ -30,7 +30,7 @@ abstract class EnderPearlEntityMixin {
         if (this.nagi$drop != null) {
             this.nagi$drop.finish(pearl);
         }
-        if (!NagiSettings.NEnderPearlChunkLoading) {
+        if (!NagiSettings.nEnderPearlChunkLoading) {
             return;
         }
         if (pearl.level instanceof ServerLevel) {

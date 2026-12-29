@@ -15,18 +15,32 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class DropSettingMixin {
     @Inject(method = {"setRule", "setDefault"}, at = @At("HEAD"), cancellable = true, require = 0)
     private void nagi$validateDrop(CommandSourceStack source, ParsedRule<?> rule, String value, CallbackInfoReturnable<Integer> cir) {
-        if (!"NDropUnlimitedSpeed".equals(rule.name) || rule.field.getDeclaringClass() != NagiSettings.class) {
+        if (rule.field.getDeclaringClass() != NagiSettings.class) {
             return;
         }
-        try {
-            if (Integer.parseInt(value) >= 0) {
-                return;
+        if ("nEnderPearlDropUnlimitedSpeed".equals(rule.name)) {
+            try {
+                if (Integer.parseInt(value) >= 0) {
+                    return;
+                }
+            } catch (NumberFormatException ignored) {
             }
-        } catch (NumberFormatException ignored) {
+            source.sendFailure(new TextComponent(Translations.tr(
+                    "nagi.error.drop_invalid",
+                    "nEnderPearlDropUnlimitedSpeed must be an integer from 0 to 2147483647 (0 disables fast drop).")));
+            cir.setReturnValue(0);
+        } else if ("nEnderPearlDropPrecision".equals(rule.name)) {
+            try {
+                double parsed = Double.parseDouble(value);
+                if (NagiSettings.isValidDropPrecision(parsed, value)) {
+                    return;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            source.sendFailure(new TextComponent(Translations.tr(
+                    "nagi.error.drop_precision_invalid",
+                    "nEnderPearlDropPrecision must be 0 (full precision) or a number from 1e-16 to 1.0.")));
+            cir.setReturnValue(0);
         }
-        source.sendFailure(new TextComponent(Translations.tr(
-                "nagi.error.drop_invalid",
-                "NDropUnlimitedSpeed must be an integer from 0 to 2147483647 (0 disables fast drop).")));
-        cir.setReturnValue(0);
     }
 }

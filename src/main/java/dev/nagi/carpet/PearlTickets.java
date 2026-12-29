@@ -117,7 +117,7 @@ public final class PearlTickets {
         if (ACTIVE.isEmpty()) {
             return;
         }
-        if (!NagiSettings.NEnderPearlChunkLoading) {
+        if (!NagiSettings.nEnderPearlChunkLoading) {
             clear();
             return;
         }
@@ -171,7 +171,7 @@ public final class PearlTickets {
     }
 
     public static boolean protects(PersistentEntitySectionManager<?> manager, long chunkPos) {
-        if (ACTIVE.isEmpty() || !NagiSettings.NEnderPearlChunkLoading) {
+        if (ACTIVE.isEmpty() || !NagiSettings.nEnderPearlChunkLoading) {
             return false;
         }
         for (Map.Entry<ThrownEnderpearl, Flight> entry : ACTIVE.entrySet()) {
@@ -191,7 +191,7 @@ public final class PearlTickets {
     }
 
     public static void finishFlights(ServerLevel level) {
-        if (ACTIVE.isEmpty() || !NagiSettings.NEnderPearlChunkLoading || !TickSpeed.process_entities) {
+        if (ACTIVE.isEmpty() || !NagiSettings.nEnderPearlChunkLoading || !TickSpeed.process_entities) {
             return;
         }
         for (ThrownEnderpearl pearl : new ArrayList<>(ACTIVE.keySet())) {

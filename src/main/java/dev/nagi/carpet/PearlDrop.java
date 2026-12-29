@@ -15,23 +15,33 @@ public final class PearlDrop {
     private long time;
     private Vec3 position;
     private Vec3 motion;
+    private double anchorX;
+    private double anchorZ;
+    private boolean hasAnchor;
     private boolean accelerated;
 
     private PearlDrop() {
     }
 
-    private static long rounded(double value) {
-        return value < 0.0 ? -Math.round(-value * 10000.0) : Math.round(value * 10000.0);
+    private static boolean withinPrecision(double x, double z, double refX, double refZ) {
+        double precision = NagiSettings.nEnderPearlDropPrecision;
+        if (precision <= 0.0) {
+            return x == refX && z == refZ;
+        }
+        return Math.abs(x - refX) <= precision && Math.abs(z - refZ) <= precision;
     }
 
-    private static boolean sameXZ(Vec3 a, Vec3 b) {
-        return rounded(a.x) == rounded(b.x) && rounded(a.z) == rounded(b.z);
+    private void resetAnchor(Vec3 pos) {
+        this.consecutive = 0;
+        this.anchorX = pos.x;
+        this.anchorZ = pos.z;
+        this.hasAnchor = true;
     }
 
     public static PearlDrop begin(ServerLevel level, ThrownEnderpearl pearl, PearlDrop state) {
         Vec3 pos = pearl.position();
         Vec3 vel = pearl.getDeltaMovement();
-        int delay = NagiSettings.NDropUnlimitedSpeed;
+        int delay = NagiSettings.nEnderPearlDropUnlimitedSpeed;
         if (delay <= 0
                 || !pearl.isAlive()
                 || vel.y >= 0.0
@@ -46,8 +56,8 @@ public final class PearlDrop {
         if (state == null || state.revision != NagiSettings.dropRevision) {
             state = new PearlDrop();
         }
-        if (state.time + 1L != now || !pos.equals(state.position) || !vel.equals(state.motion)) {
-            state.consecutive = 0;
+        if (!state.hasAnchor || state.time + 1L != now || !pos.equals(state.position) || !vel.equals(state.motion)) {
+            state.resetAnchor(pos);
         }
         state.time = now;
         state.position = pos;
@@ -60,7 +70,7 @@ public final class PearlDrop {
 
         Vec3 fastVel = new Vec3(vel.x, FAST_Y, vel.z);
         Vec3 endPos = pos.add(fastVel);
-        if (!sameXZ(pos, endPos)
+        if (!withinPrecision(endPos.x, endPos.z, state.anchorX, state.anchorZ)
                 || ProjectileUtil.getEntityHitResult(
                         level,
                         pearl,
@@ -85,12 +95,12 @@ public final class PearlDrop {
                 pearl.setDeltaMovement(currentVel.x, this.motion.y * DRAG - gravity, currentVel.z);
             }
         }
-        if (endPos.y < this.position.y && sameXZ(this.position, endPos)) {
-            if (this.consecutive < NagiSettings.NDropUnlimitedSpeed) {
+        if (endPos.y < this.position.y && withinPrecision(endPos.x, endPos.z, this.anchorX, this.anchorZ)) {
+            if (this.consecutive < NagiSettings.nEnderPearlDropUnlimitedSpeed) {
                 this.consecutive++;
             }
         } else {
-            this.consecutive = 0;
+            this.resetAnchor(endPos);
         }
         this.position = endPos;
         this.motion = pearl.getDeltaMovement();

@@ -29,7 +29,7 @@ abstract class EntitySelectorMixin {
             Vec3 pos,
             Predicate<Entity> predicate,
             CallbackInfo ci) {
-        if (NagiSettings.NEnderPearlChunkLoading && this.nagi$filter() == EntityType.ENDER_PEARL) {
+        if (NagiSettings.nEnderPearlChunkLoading && this.nagi$filter() == EntityType.ENDER_PEARL) {
             PearlTickets.appendHidden(level, predicate, list);
         }
     }

@@ -19,7 +19,8 @@ public final class NagiAddition implements ModInitializer, CarpetExtension {
         CarpetServer.settingsManager.parseSettingsClass(NagiSettings.class);
         CarpetServer.settingsManager.parseSettingsClass(ROFSettings.class);
         CarpetServer.settingsManager.addRuleObserver((source, rule, value) -> {
-            if ("NDropUnlimitedSpeed".equals(rule.name)) {
+            if ("nEnderPearlDropUnlimitedSpeed".equals(rule.name)
+                    || "nEnderPearlDropPrecision".equals(rule.name)) {
                 NagiSettings.dropRevision++;
             }
         });
