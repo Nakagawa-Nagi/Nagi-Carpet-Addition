@@ -8,6 +8,7 @@ package com.carpet.rof;
 
 import carpet.settings.Rule;
 import carpet.settings.RuleCategory;
+import dev.nagi.carpet.NagiSettings;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.phys.Vec3;
 
@@ -39,7 +40,7 @@ public class ROFSettings {
                     "SafePlus: tries every tick in a pre-pass to merge adjacent TNTs in tick order that share the same position, velocity and fuse",
                     "Ported from ROF-Carpet-Addition"
             },
-            category = {ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.FEATURE}
+            category = {NagiSettings.NAGI, ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.FEATURE}
     )
     public static MergeTNTNextMode mergeTNTNext = MergeTNTNextMode.FALSE;
 
@@ -52,7 +53,7 @@ public class ROFSettings {
             },
             options = {"0", "4", "8", "16"},
             strict = false,
-            category = {ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.EXPERIMENTAL}
+            category = {NagiSettings.NAGI, ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.EXPERIMENTAL}
     )
     public static int optimizedExplosion = 0;
 
@@ -63,7 +64,7 @@ public class ROFSettings {
                     "Damage is applied once; knockback is scaled by the merge count, so the total push matches vanilla",
                     "Ported from ROF-Carpet-Addition"
             },
-            category = {ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.FEATURE}
+            category = {NagiSettings.NAGI, ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT, RuleCategory.FEATURE}
     )
     public static boolean mergeExplosion = false;
 
@@ -73,7 +74,7 @@ public class ROFSettings {
                     "May cause client display errors",
                     "Ported from ROF-Carpet-Addition"
             },
-            category = {ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT}
+            category = {NagiSettings.NAGI, ROF, RuleCategory.OPTIMIZATION, RuleCategory.TNT}
     )
     public static boolean tntPacketOptimization = false;
 
