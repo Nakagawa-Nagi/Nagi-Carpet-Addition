@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "nagi-carpet-addition",
+  "version": "${version}",
+  "name": "Nagi-Carpet-Addition",
+  "description": "移植自高版本珍珠特性及ROF部分规则的低版本适配模组，为mc添加一些特性。\nA mod for older versions of Minecraft that backports features from newer versions—including mechanics related to Ender Pearls and certain rules from the \"ROF-carpet-addition\" mod—to enhance the game.",
+  "authors": [
+    "Nakagawa-Nagi"
+  ],
+  "contributors": [
+    "Melationin / Zhddsj (ROF-Carpet-Addition)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Nakagawa-Nagi/Nagi-Carpet-Addition",
+    "sources": "https://github.com/Nakagawa-Nagi/Nagi-Carpet-Addition",
+    "issues": "https://github.com/Nakagawa-Nagi/Nagi-Carpet-Addition/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.nagi.carpet.NagiAddition"
+    ]
+  },
+  "mixins": [
+    "nagi-carpet-addition.mixins.json",
+    "nagi-rof.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.12.8",
+    "minecraft": "1.17.1",
+    "java": ">=16",
+    "carpet": ">=1.4.57"
+  },
+  "custom": {
+    "modmenu": {
+      "parent": "carpet"
+    }
+  }
+}

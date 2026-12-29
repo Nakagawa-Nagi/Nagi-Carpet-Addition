@@ -1,0 +1,44 @@
+{
+  "modmenu.descriptionTranslation.nagi-carpet-addition": "移植自高版本珍珠特性及ROF部分规则的低版本适配模组，为mc添加一些特性。",
+  "category.Nagi": "Nagi",
+  "category.ROF": "ROF",
+  "nagi.error.drop_invalid": "NDropUnlimitedSpeed 请输入 0 到 2147483647 的整数。0 关闭加速。",
+
+  "rule.NEnderPearlChunkLoading.name": "玩家末影珍珠自加载",
+  "rule.NEnderPearlChunkLoading.desc": "玩家投出的末影珍珠将会按条件加载所在或附近区块。",
+  "rule.NEnderPearlChunkLoading.extra.0": "移植并修改自1.21.2+的原版珍珠自加载机制",
+  "rule.NEnderPearlChunkLoading.extra.1": "注意：y<258或下一gt y<258的珍珠将会加载地形，如果珍珠飞过的区块从未到访过，这会显著增加存档大小",
+  "rule.NEnderPearlChunkLoading.extra.2": "使用该规则请关闭Carpet Extra的珍珠区块加载和PearlTickets Mod",
+
+  "rule.NDropUnlimitedSpeed.name": "末影珍珠加速下落",
+  "rule.NDropUnlimitedSpeed.desc": "当一个珍珠在一定时间内x和z坐标未发生改变且y坐标持续降低时，将该珍珠下落速度提升为4000格/s，在珍珠258<=y<458时复原",
+  "rule.NDropUnlimitedSpeed.extra.0": "时间为0时禁用（默认），正整数时启用，单位:gt。坐标精度x/z:0.0001四舍五入，y:全精度。",
+  "rule.NDropUnlimitedSpeed.extra.1": "高速降落检测到可碰撞实体时将会恢复原版下落机制。",
+
+  "rule.mergeTNTNext.name": "合并TNTnext",
+  "rule.mergeTNTNext.desc": "更为激进的tnt合并方案, 可能会导致预期之外的结果。不能与其他tnt合并一起开。",
+  "rule.mergeTNTNext.extra.0": "False:关闭合并",
+  "rule.mergeTNTNext.extra.1": "TRUE: 旧版的爆炸处理方案，会使移动中的合并tnt发生不原版的行为",
+  "rule.mergeTNTNext.extra.2": "SAFE: 更安全的爆炸处理方案，让移动中的合并tnt行为与原版一致",
+  "rule.mergeTNTNext.extra.3": "AlmostVanilla: 更接近原版的tnt合并方案，只在tnt爆炸时通过每tick一次的提前遍历合并相邻的同点位tnt，且保持tnt tick顺序",
+  "rule.mergeTNTNext.extra.4": "SafePlus: 每tick提前遍历并尝试合并相邻tick顺序且满足合并条件的tnt，不跨其他实体合并",
+  "rule.mergeTNTNext.extra.5": "理论上，AlmostVanilla 模式不会改变 TNT 行为，因此在纯原版中不应发现相关差异。若出现与原版不一致的情况，请提交 issue。",
+  "rule.mergeTNTNext.extra.6": "移植自ROF-Carpet-Addition",
+
+  "rule.optimizedExplosion.name": "爆炸优化",
+  "rule.optimizedExplosion.desc": "同一游戏刻内同一点的连续爆炸达到该次数后，先按最坏情况判断这次爆炸是否可能破坏方块；只有不可能破坏方块时才跳过方块计算，只影响实体。",
+  "rule.optimizedExplosion.extra.0": "设置为 0 或负数表示禁用",
+  "rule.optimizedExplosion.extra.1": "只对同一游戏刻内、坐标与威力完全相同的连续爆炸生效",
+  "rule.optimizedExplosion.extra.2": "移植自ROF-Carpet-Addition",
+
+  "rule.mergeExplosion.name": "爆炸合并",
+  "rule.mergeExplosion.desc": "把合并TNT产生的多次爆炸合成一次，只对实体作用一次。仅在合并TNT和爆炸优化已启用时生效。",
+  "rule.mergeExplosion.extra.0": "需要 mergeTNTNext 处于非 False 模式",
+  "rule.mergeExplosion.extra.1": "伤害只结算一次；推力按合并次数补齐，总推力与原版一致",
+  "rule.mergeExplosion.extra.2": "移植自ROF-Carpet-Addition",
+
+  "rule.tntPacketOptimization.name": "tnt实体发包优化",
+  "rule.tntPacketOptimization.desc": "通过去掉不必要的tnt实体发包(Fuse)与减少发包频率，优化tnt实体",
+  "rule.tntPacketOptimization.extra.0": "可能会造成客户端显示错误",
+  "rule.tntPacketOptimization.extra.1": "移植自ROF-Carpet-Addition"
+}

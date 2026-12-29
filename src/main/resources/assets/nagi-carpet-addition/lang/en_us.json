@@ -1,0 +1,38 @@
+{
+  "modmenu.descriptionTranslation.nagi-carpet-addition": "A mod for older versions of Minecraft that backports features from newer versions—including mechanics related to Ender Pearls and certain rules from the \"ROF-carpet-addition\" mod—to enhance the game.",
+  "category.Nagi": "Nagi",
+  "category.ROF": "ROF",
+  "nagi.error.drop_invalid": "NDropUnlimitedSpeed must be an integer from 0 to 2147483647 (0 disables fast drop).",
+
+  "rule.NEnderPearlChunkLoading.desc": "Ender pearls thrown by players will conditionally load their current or nearby chunks.",
+  "rule.NEnderPearlChunkLoading.extra.0": "Backported and modified from the vanilla 1.21.2+ ender pearl chunk loading mechanism.",
+  "rule.NEnderPearlChunkLoading.extra.1": "Note: Pearls with y<258 or next-tick y<258 will load terrain; if they fly through unexplored chunks, this can significantly increase world save size.",
+  "rule.NEnderPearlChunkLoading.extra.2": "When using this rule, please disable Carpet Extra's enderPearlChunkLoading and remove the PearlTickets mod.",
+
+  "rule.NDropUnlimitedSpeed.desc": "When an ender pearl's X and Z coordinates remain unchanged while its Y coordinate continuously decreases for a set duration, boosts its falling speed to 4000 blocks/s, restoring vanilla falling when 258<=y<458.",
+  "rule.NDropUnlimitedSpeed.extra.0": "Disabled when set to 0 (default), enabled with a positive integer, unit: gt. Coordinate precision: X/Z rounded to 0.0001, Y full precision.",
+  "rule.NDropUnlimitedSpeed.extra.1": "Restores vanilla falling mechanics when a collidable entity is detected during high-speed descent.",
+
+  "rule.mergeTNTNext.desc": "A more aggressive TNT merging scheme, may cause unexpected results. Cannot be used together with other TNT merging rules.",
+  "rule.mergeTNTNext.extra.0": "False: no merging",
+  "rule.mergeTNTNext.extra.1": "TRUE: old explosion handling; moving merged TNT behaves unlike vanilla",
+  "rule.mergeTNTNext.extra.2": "SAFE: safer explosion handling; moving merged TNT behaves like vanilla",
+  "rule.mergeTNTNext.extra.3": "AlmostVanilla: merges only at explosion time in a once-per-tick pre-pass over adjacent same-position TNTs, keeping entity tick order",
+  "rule.mergeTNTNext.extra.4": "AlmostVanilla should not change TNT behaviour; report any vanilla mismatch as an issue",
+  "rule.mergeTNTNext.extra.5": "SafePlus: tries every tick in a pre-pass to merge adjacent TNTs in tick order that share the same position, velocity and fuse",
+  "rule.mergeTNTNext.extra.6": "Ported from ROF-Carpet-Addition",
+
+  "rule.optimizedExplosion.desc": "Once this many explosions hit the same point within one game tick, the block calculation is skipped when a worst-case check proves no block can be destroyed; only entities are affected",
+  "rule.optimizedExplosion.extra.0": "0 or less disables it",
+  "rule.optimizedExplosion.extra.1": "Only same-tick explosions with identical coordinates and power",
+  "rule.optimizedExplosion.extra.2": "Ported from ROF-Carpet-Addition",
+
+  "rule.mergeExplosion.desc": "Merges the multiple explosions produced by one merged TNT into a single explosion, so entities are affected only once. Only applies when TNT merging and explosion optimization are both enabled.",
+  "rule.mergeExplosion.extra.0": "Requires mergeTNTNext to be a mode other than False",
+  "rule.mergeExplosion.extra.1": "Damage is applied once; knockback is scaled by the merge count, so the total push matches vanilla",
+  "rule.mergeExplosion.extra.2": "Ported from ROF-Carpet-Addition",
+
+  "rule.tntPacketOptimization.desc": "Optimizes TNT entities by removing unnecessary TNT entity packets (Fuse) and reducing packet frequency",
+  "rule.tntPacketOptimization.extra.0": "May cause client display errors",
+  "rule.tntPacketOptimization.extra.1": "Ported from ROF-Carpet-Addition"
+}
